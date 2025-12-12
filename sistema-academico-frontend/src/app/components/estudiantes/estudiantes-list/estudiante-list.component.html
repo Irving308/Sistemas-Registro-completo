@@ -1,0 +1,38 @@
+<div class="container mt-3">
+  <h3>Estudiantes</h3>
+  <button class="btn btn-primary mb-2" (click)="nuevo()">Nuevo estudiante</button>
+
+  @if (loading) {
+    <div>Cargando...</div>
+  }
+  @if (error) {
+    <div class="alert alert-danger">{{ error }}</div>
+  }
+
+  @if (!loading && estudiantes.length) {
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Nombre</th><th>Apellido</th><th>Email</th><th>Fecha nacimiento</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of estudiantes; track e) {
+          <tr>
+            <td>{{ e.nombre }}</td>
+            <td>{{ e.apellido }}</td>
+            <td>{{ e.email }}</td>
+            <td>{{ e.fechaNacimiento }}</td>
+            <td>
+              <button class="btn btn-sm btn-outline-secondary" (click)="editar(e.id)">Editar</button>
+              <button class="btn btn-sm btn-outline-danger" (click)="eliminar(e.id)">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+  @if (!loading && estudiantes.length===0) {
+    <div>No hay estudiantes.</div>
+  }
+</div>

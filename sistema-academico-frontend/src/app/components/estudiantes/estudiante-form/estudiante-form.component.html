@@ -1,0 +1,20 @@
+<section>
+    <h1>Nuevo estudiante</h1>
+    <form (ngSubmit)="submit()">
+        <fieldset>
+            <label for="nombre">Nombre:</label>
+            <input type="text" name="nombre" id="nombre" [(ngModel)]="estudiante.nombre">
+
+            <label for="apellido">Apellido:</label>
+            <input type="text" name="apellido" id="apellido" [(ngModel)]="estudiante.apellido">
+            
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" [(ngModel)]="estudiante.email">
+
+            <label for="fechaNacimiento">Fecha de Nacimiento:</label>
+            <input type="date" name="fechaNacimiento" id="fechaNacimiento" [(ngModel)]="estudiante.fechaNacimiento">
+            
+            <button type="submit">Crear</button>
+        </fieldset>
+    </form>
+</section>

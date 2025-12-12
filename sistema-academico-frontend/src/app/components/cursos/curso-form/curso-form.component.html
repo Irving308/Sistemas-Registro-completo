@@ -1,0 +1,39 @@
+<div class="container mt-3">
+    <h3>{{ curso.id ? 'Editar' : 'Nuevo' }} Curso</h3>
+    
+    <form (ngSubmit)="submit()">
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre del Curso</label>
+            <input type="text" 
+                   class="form-control" 
+                   id="nombre"
+                   [(ngModel)]="curso.nombre" 
+                   name="nombre" 
+                   required>
+        </div>
+        
+        <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción</label>
+            <textarea class="form-control" 
+                      id="descripcion" 
+                      rows="3"
+                      [(ngModel)]="curso.descripcion" 
+                      name="descripcion" 
+                      required></textarea>
+        </div>
+        
+        <div class="mb-3">
+            <label for="profesorId" class="form-label">ID Profesor</label>
+            <input type="number" 
+                   class="form-control" 
+                   id="profesorId" 
+                   [(ngModel)]="curso.profesorId" 
+                   name="profesorId" 
+                   required>
+            </div>
+        
+        <button type="submit" class="btn btn-primary">
+            {{ curso.id ? 'Actualizar' : 'Crear' }}
+        </button>
+    </form>
+</div>

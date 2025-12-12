@@ -1,0 +1,216 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+h3 {
+  color: #2c3e50;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 3px solid #3498db;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Botón Nuevo Curso */
+.btn-primary.mb-2 {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(52, 152, 219, 0.2);
+  margin-bottom: 1.5rem !important;
+}
+
+.btn-primary.mb-2:hover {
+  background: linear-gradient(135deg, #2980b9 0%, #1c5d87 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(52, 152, 219, 0.3);
+}
+
+/* Loading State */
+.container > div:not(.alert):not(table) {
+  text-align: center;
+  padding: 3rem;
+  color: #7f8c8d;
+  font-size: 1.1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+/* Alertas */
+.alert-danger {
+  background-color: #ffeaea;
+  border: 1px solid #ffcccc;
+  color: #e74c3c;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  border-left: 4px solid #e74c3c;
+}
+
+/* Tabla */
+.table {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 1rem;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #f8fafc;
+}
+
+.table thead {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+}
+
+.table thead th {
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 1.25rem 1rem;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+.table tbody td {
+  padding: 1.25rem 1rem;
+  border-top: 1px solid #f1f3f4;
+  color: #34495e;
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  transition: all 0.2s ease;
+  cursor: default;
+}
+
+.table tbody tr:hover {
+  background-color: #e8f4fc !important;
+  transform: scale(1.002);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Columnas específicas */
+.table tbody td:nth-child(1) { /* Nombre */
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.table tbody td:nth-child(2) { /* Descripción */
+  color: #7f8c8d;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table tbody td:nth-child(3) { /* ID Profesor */
+  color: #3498db;
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Botones de Acción */
+.table tbody td:nth-child(4) {
+  width: 200px;
+}
+
+.btn-sm {
+  padding: 0.375rem 1rem;
+  font-size: 0.875rem;
+  border-radius: 6px;
+  margin-right: 0.5rem;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.btn-outline-secondary {
+  color: #3498db;
+  border: 2px solid #3498db;
+  background: transparent;
+}
+
+.btn-outline-secondary:hover {
+  background: #3498db;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.2);
+}
+
+.btn-outline-danger {
+  color: #e74c3c;
+  border: 2px solid #e74c3c;
+  background: transparent;
+}
+
+.btn-outline-danger:hover {
+  background: #e74c3c;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(231, 76, 60, 0.2);
+}
+
+/* Estado vacío */
+.container > div:last-child:not(.alert) {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: #f8f9fa;
+  border-radius: 10px;
+  color: #95a5a6;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+  border: 2px dashed #dfe6e9;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .table {
+    font-size: 0.9rem;
+  }
+  
+  .table tbody td:nth-child(4) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .btn-sm {
+    width: 100%;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  
+  h3 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .btn-primary.mb-2 {
+    align-self: flex-start;
+  }
+}

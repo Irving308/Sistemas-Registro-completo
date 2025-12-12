@@ -1,0 +1,48 @@
+<div class="container mt-3">
+    <h3>{{ isEditMode ? 'Editar Inscripción' : 'Nueva Inscripción' }}</h3>
+    <hr>
+
+    <div class="row">
+        <div class="col-md-6">
+            <form (ngSubmit)="submit()" #formInscripcion="ngForm">
+                
+                <div class="mb-3">
+                    <label for="cursoId" class="form-label">ID del Curso</label>
+                    <input type="number" 
+                           class="form-control" 
+                           id="cursoId" 
+                           name="cursoId" 
+                           [(ngModel)]="inscripcion.cursoId" 
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="estudianteId" class="form-label">ID del Estudiante</label>
+                    <input type="number" 
+                           class="form-control" 
+                           id="estudianteId" 
+                           name="estudianteId" 
+                           [(ngModel)]="inscripcion.estudianteId" 
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="fechaInscripcion" class="form-label">Fecha de Inscripción</label>
+                    <input type="date" 
+                           class="form-control" 
+                           id="fechaInscripcion" 
+                           name="fechaInscripcion" 
+                           [(ngModel)]="inscripcion.fechaInscripcion" 
+                           required>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary me-2">
+                        {{ isEditMode ? 'Actualizar' : 'Guardar' }}
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

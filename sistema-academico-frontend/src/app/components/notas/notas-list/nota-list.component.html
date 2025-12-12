@@ -1,0 +1,48 @@
+<div class="container mt-3">
+    <h3>Notas</h3>
+    <button class="btn btn-primary mb-2" (click)="nuevo()">Nueva nota</button>
+
+    @if (loading) {
+        <div>Cargando...</div>
+    }
+    @if (error) {
+        <div class="alert alert-danger">{{ error }}</div>
+    }
+
+    @if (!loading && notas.length) {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID Curso</th>
+                    <th>ID Estudiante</th>
+                    <th>Tipo Evaluación</th>
+                    <th>Nota</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (n of notas; track n) {
+                    <tr>
+                        <td>{{ n.cursoId }}</td>
+                        <td>{{ n.estudianteId }}</td>
+                        <td>{{ n.tipoEvaluacion }}</td>
+                        <td>{{ n.nota }}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-secondary" 
+                                    (click)="editar(n.id)">
+                                Editar
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" 
+                                    (click)="eliminar(n.id)">
+                                Eliminar
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    @if (!loading && notas.length===0) {
+        <div>No hay notas registradas.</div>
+    }
+</div>
